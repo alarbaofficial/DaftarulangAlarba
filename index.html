@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akad &amp; Daftar Ulang Lanjut Kelas — Rumah Tahfidz Al Arba</title>
+  <meta name="description" content="Formulir resmi akad komitmen dan daftar ulang lanjut kelas Rumah Tahfidz Al Arba." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: {
+              50: '#f1f5f9',
+              100: '#e2e8f0',
+              600: '#334e73',
+              700: '#263c5c',
+              800: '#1e304b',
+              900: '#142238'
+            },
+            gold: {
+              100: '#fef7e0',
+              400: '#e0b956',
+              500: '#d4a843',
+              600: '#b88c2c'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --navy-main: #1e304b;
+      --gold-accent: #d4a843;
+      --ring-navy: rgba(30, 48, 75, 0.16);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+    /* Kartu pilihan radio & checkbox */
+    .pick-card input:checked + .pick-box {
+      border-color: var(--navy-main);
+      background-color: #f8fafc;
+      box-shadow: 0 0 0 3px var(--ring-navy);
+    }
+    .pick-card input:checked + .pick-box .pick-indicator {
+      border-color: var(--navy-main);
+      background-color: var(--navy-main);
+      color: #ffffff;
+    }
+    .pick-card input:focus-visible + .pick-box {
+      outline: 2px solid var(--navy-main);
+      outline-offset: 2px;
+    }
+
+    /* Transisi antar langkah */
+    .step-pane { animation: fadeSlide .25s ease-out; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100/80 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- =================================================================== -->
+  <!-- HEADER                                                              -->
+  <!-- =================================================================== -->
+  <header class="bg-navy-800 text-white border-b-4 border-gold-500 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden p-1">
+          <img src="assets/img/logo_lembaga.png" alt="Logo Al Arba"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-contain" />
+          <i class="fa-solid fa-book-quran text-gold-400 text-lg hidden" aria-hidden="true"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Rumah Tahfidz Al Arba</p>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight truncate">Akad &amp; Daftar Ulang Lanjut Kelas</h1>
+        </div>
+      </div>
+
+      <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-slate-100 shrink-0">
+        <i class="fa-solid fa-shield-check text-gold-400"></i>
+        <span>Formulir Resmi</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- MAIN WIZARD CONTAINER                                               -->
+  <!-- =================================================================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 sm:py-8 space-y-5">
+
+    <!-- STEPPER PROGRESS -->
+    <nav aria-label="Tahapan pengisian" class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+      <ol class="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
+        <li id="step-ind-1" class="step-ind flex flex-col items-center gap-1">
+          <span class="step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-navy-800 text-white transition">1</span>
+          <span class="step-lbl text-[10px] sm:text-xs font-bold text-navy-800">Pilih Santri</span>
+        </li>
+        <li id="step-ind-2" class="step-ind flex flex-col items-center gap-1">
+          <span class="step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-slate-200 text-slate-500 transition">2</span>
+          <span class="step-lbl text-[10px] sm:text-xs font-semibold text-slate-400">Kelas &amp; Jadwal</span>
+        </li>
+        <li id="step-ind-3" class="step-ind flex flex-col items-center gap-1">
+          <span class="step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-slate-200 text-slate-500 transition">3</span>
+          <span class="step-lbl text-[10px] sm:text-xs font-semibold text-slate-400">Akad &amp; Infaq</span>
+        </li>
+        <li id="step-ind-4" class="step-ind flex flex-col items-center gap-1">
+          <span class="step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-slate-200 text-slate-500 transition">4</span>
+          <span class="step-lbl text-[10px] sm:text-xs font-semibold text-slate-400">Akses Portal</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- ALERT BANNER -->
+    <div id="app-alert" role="alert" aria-live="polite" class="hidden rounded-2xl border px-4 py-3 text-xs sm:text-sm font-semibold"></div>
+
+    <!-- ================================================================= -->
+    <!-- TAHAP 1: PILIH NAMA SANTRI (TERKUNCI DARI MASTER_SANTRI)          -->
+    <!-- ================================================================= -->
+    <section id="pane-step-1" class="step-pane bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[11px] font-extrabold">Langkah 1 dari 4</span>
+        <h2 class="text-lg font-extrabold text-navy-900">1. Saya Orang Tua / Wali dari Santri Bernama:</h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Ketik sebagian nama untuk mencari, lalu <strong>klik nama ananda</strong> dari daftar resmi di bawah ini.
+        </p>
+      </div>
+
+      <!-- Loading state daftar nama -->
+      <div id="loading-names" class="py-8 text-center space-y-2 text-slate-500">
+        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-navy-700"></i>
+        <p class="text-xs font-semibold">Memuat daftar santri resmi...</p>
+      </div>
+
+      <!-- Area pencarian & daftar terkunci -->
+      <div id="picker-wrapper" class="hidden space-y-3">
+        <div class="relative">
+          <label for="search-santri" class="sr-only">Cari nama santri</label>
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
+          <input id="search-santri" type="search" autocomplete="off"
+            placeholder="Ketik nama ananda untuk menyaring daftar..."
+            class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-700/15 transition" />
+        </div>
+
+        <!-- Info santri terpilih -->
+        <div id="selected-santri-pill" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-emerald-700">Santri Terpilih:</p>
+            <p id="selected-santri-name" class="text-sm font-extrabold text-navy-900 truncate">-</p>
+          </div>
+          <button type="button" id="btn-clear-santri" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg cursor-pointer">
+            Ganti
+          </button>
+        </div>
+
+        <!-- Daftar nama santri -->
+        <div id="santri-list" role="listbox" aria-label="Daftar nama santri"
+          class="max-h-64 overflow-y-auto divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+        </div>
+
+        <!-- Kode Verifikasi (hanya muncul jika santri punya Kode_Verifikasi di Sheet) -->
+        <div id="kode-verif-box" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <label for="input-kode-verif" class="block text-xs font-extrabold text-navy-800">
+            <i class="fa-solid fa-lock text-gold-600 mr-1.5"></i>Kode Verifikasi Wali Santri
+          </label>
+          <p class="text-[11px] text-slate-500">Masukkan 4 digit kode verifikasi (4 angka terakhir nomor WA terdaftar) untuk melanjutkan.</p>
+          <input id="input-kode-verif" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan kode verifikasi"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono tracking-widest focus:outline-none focus:border-navy-700" />
+        </div>
+
+        <div class="pt-2">
+          <button type="button" id="btn-next-1" disabled
+            class="w-full py-3.5 px-5 rounded-2xl bg-navy-800 hover:bg-navy-900 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition">
+            <span>Lanjutkan ke Pilihan Kelas</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAHAP 2: PILIHAN LANJUT KELAS, JADWAL & KONTAK WALI               -->
+    <!-- ================================================================= -->
+    <section id="pane-step-2" class="step-pane hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="rounded-2xl bg-navy-800 text-white p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-gold-400">Data Santri</p>
+          <p id="s2-nama" class="text-base font-extrabold truncate">-</p>
+        </div>
+        <span id="s2-kelas-lama" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold shrink-0">-</span>
+      </div>
+
+      <!-- Opsi Lanjut Kelas (Dinamis dari kolom Opsi_Lanjut) -->
+      <fieldset class="space-y-2.5">
+        <legend class="text-sm font-extrabold text-navy-900">
+          2. Pilihan Lanjut Kelas Sesuai Evaluasi <span class="text-rose-500">*</span>
+        </legend>
+        <p class="text-xs text-slate-500">Pilihan di bawah ini ditetapkan khusus berdasarkan hasil evaluasi ananda.</p>
+        <div id="opsi-lanjut-container" class="grid grid-cols-1 gap-2.5 pt-1"></div>
+      </fieldset>
+
+      <!-- Opsi Jadwal (Dinamis dari kolom Opsi_Jadwal / default Al Arba) -->
+      <fieldset class="space-y-2.5 pt-1">
+        <legend class="text-sm font-extrabold text-navy-900">
+          3. Jadwal Kelas yang Diajukan <span class="text-rose-500">*</span>
+        </legend>
+        <div id="opsi-jadwal-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"></div>
+      </fieldset>
+
+      <!-- Data singkat Wali Pengisi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+        <div>
+          <label for="input-nama-wali" class="block text-xs font-bold text-slate-700 mb-1">Nama Orang Tua / Wali Pengisi <span class="text-rose-500">*</span></label>
+          <input id="input-nama-wali" type="text" required placeholder="Nama Ayah / Ibu / Wali"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:border-navy-700" />
+        </div>
+        <div>
+          <label for="input-no-wa" class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif <span class="text-rose-500">*</span></label>
+          <input id="input-no-wa" type="tel" inputmode="numeric" required placeholder="08xxxxxxxxxx"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:border-navy-700" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button type="button" id="btn-back-2" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Kembali
+        </button>
+        <button type="button" id="btn-next-2" class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition">
+          <span>Lanjut ke Akad &amp; Infaq</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAHAP 3: PENJELASAN INFAQ EVALUASI & 4 POIN AKAD KOMITMEN         -->
+    <!-- ================================================================= -->
+    <section id="pane-step-3" class="step-pane hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <!-- Kartu Penjelasan Infaq Evaluasi -->
+      <div class="rounded-2xl bg-gold-100/70 border border-gold-400/60 p-4 sm:p-5 space-y-2.5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-gold-600">Ketetapan Infaq Bulanan (Hasil Evaluasi)</p>
+            <p id="s3-nominal-infaq" class="text-2xl font-extrabold text-navy-900 mt-0.5">Rp 0 / bulan</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-white/80 text-gold-600 inline-flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+          </span>
+        </div>
+        <p class="text-xs text-slate-700 leading-relaxed">
+          Berdasarkan hasil evaluasi pembelajaran ananda <strong id="s3-nama-inline">-</strong>, besaran komitmen Infaq/SPP bulanan ditetapkan sebesar <strong id="s3-nominal-inline">-</strong> untuk periode <strong id="s3-periode-inline">-</strong>.
+        </p>
+        <p id="s3-catatan-eval" class="hidden text-xs bg-white/80 border border-gold-400/40 rounded-xl px-3 py-2 text-navy-800 font-medium"></p>
+      </div>
+
+      <!-- 4 Pernyataan Akad (Referensi: Akad Santri Al Arba) -->
+      <div class="space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-navy-900">Pernyataan Akad &amp; Komitmen Orang Tua / Wali</h2>
+        <p class="text-xs text-slate-500">Centang <strong>"Ya, Insya Allah"</strong> pada seluruh poin di bawah ini untuk menyepakati akad dan membuka akses Portal Web Al Arba.</p>
+
+        <div class="space-y-3 pt-1">
+          <!-- Akad 1 -->
+          <label class="pick-card block cursor-pointer">
+            <input type="checkbox" id="akad-1" class="sr-only akad-check" />
+            <div class="pick-box rounded-2xl border-2 border-slate-200 p-4 flex items-start gap-3 transition">
+              <span class="pick-indicator w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 inline-flex items-center justify-center text-[11px] shrink-0 transition">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="space-y-1">
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                  1. Saya bersedia mendukung dan berperan aktif terhadap perkembangan serta proses pembelajaran santri di Rumah Tahfidz Al Arba.
+                </p>
+                <span class="inline-block text-[11px] font-extrabold text-emerald-700">Ya, Insya Allah</span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Akad 2 -->
+          <label class="pick-card block cursor-pointer">
+            <input type="checkbox" id="akad-2" class="sr-only akad-check" />
+            <div class="pick-box rounded-2xl border-2 border-slate-200 p-4 flex items-start gap-3 transition">
+              <span class="pick-indicator w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 inline-flex items-center justify-center text-[11px] shrink-0 transition">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="space-y-1">
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                  2. Saya bersedia mengusahakan kehadiran santri dengan semaksimal mungkin.
+                </p>
+                <span class="inline-block text-[11px] font-extrabold text-emerald-700">Ya, Insya Allah</span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Akad 3 -->
+          <label class="pick-card block cursor-pointer">
+            <input type="checkbox" id="akad-3" class="sr-only akad-check" />
+            <div class="pick-box rounded-2xl border-2 border-slate-200 p-4 flex items-start gap-3 transition">
+              <span class="pick-indicator w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 inline-flex items-center justify-center text-[11px] shrink-0 transition">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="space-y-1">
+                <p id="text-akad-3" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                  3. Saya bersedia membayar Infaq/SPP sejumlah nominal yang telah disepakati selama periode berjalan.
+                </p>
+                <span class="inline-block text-[11px] font-extrabold text-emerald-700">Ya, Insya Allah</span>
+              </div>
+            </div>
+          </label>
+
+          <!-- Akad 4 -->
+          <label class="pick-card block cursor-pointer">
+            <input type="checkbox" id="akad-4" class="sr-only akad-check" />
+            <div class="pick-box rounded-2xl border-2 border-slate-200 p-4 flex items-start gap-3 transition">
+              <span class="pick-indicator w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 inline-flex items-center justify-center text-[11px] shrink-0 transition">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="space-y-1">
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                  4. Saya memahami bahwa apabila Qodarullah ananda melakukan pelanggaran atau melanggar perjanjian, maka saya siap menerima konsekuensi sesuai peraturan yang berlaku di Rumah Tahfidz Al Arba.
+                </p>
+                <span class="inline-block text-[11px] font-extrabold text-emerald-700">Ya, Insya Allah</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button type="button" id="btn-back-3" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Kembali
+        </button>
+        <button type="button" id="btn-submit-akad" disabled
+          class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Sepakati Akad &amp; Ambil Akses Portal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAHAP 4: SELESAI + USERNAME, PASSWORD & LINK PORTAL AL ARBA       -->
+    <!-- ================================================================= -->
+    <section id="pane-step-4" class="step-pane hidden bg-white rounded-3xl border border-emerald-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2 id="s4-title" class="text-xl font-extrabold text-navy-900">Jazakumullahu Khairan, Akad Tersimpan!</h2>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+          Berikut adalah akun resmi <strong>Portal Web Rumah Tahfidz Al Arba</strong> untuk memantau kehadiran, mutaba'ah hafalan, infaq, dan rapor ananda.
+        </p>
+      </div>
+
+      <!-- Ringkasan Pilihan -->
+      <div id="s4-summary-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs space-y-2">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Nama Santri</span>
+          <strong id="s4-nama" class="text-navy-900 text-right">-</strong>
+        </div>
+        <div id="s4-row-kelas" class="flex justify-between gap-2">
+          <span class="text-slate-500">Pilihan Lanjut Kelas</span>
+          <strong id="s4-kelas" class="text-navy-900 text-right">-</strong>
+        </div>
+        <div id="s4-row-jadwal" class="flex justify-between gap-2">
+          <span class="text-slate-500">Jadwal Diajukan</span>
+          <strong id="s4-jadwal" class="text-navy-900 text-right">-</strong>
+        </div>
+        <div id="s4-row-infaq" class="flex justify-between gap-2">
+          <span class="text-slate-500">Komitmen Infaq Bulanan</span>
+          <strong id="s4-infaq" class="text-emerald-700 text-right">-</strong>
+        </div>
+      </div>
+
+      <!-- Kartu Kredensial Portal -->
+      <div class="rounded-2xl bg-navy-800 text-white p-5 space-y-4 border-2 border-gold-500">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold-400">
+            <i class="fa-solid fa-key mr-1.5"></i>Akses Login Portal Wali Santri
+          </p>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-slate-100 font-semibold">Simpan / Screenshot</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-300 uppercase font-bold">Username</p>
+              <p id="s4-username" class="text-sm font-mono font-extrabold text-white truncate">-</p>
+            </div>
+            <button type="button" data-copy="s4-username" class="btn-copy px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer shrink-0">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-300 uppercase font-bold">Password</p>
+              <p id="s4-password" class="text-sm font-mono font-extrabold text-gold-400 truncate">-</p>
+            </div>
+            <button type="button" data-copy="s4-password" class="btn-copy px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer shrink-0">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <a id="s4-portal-link" href="https://rumahtahfidzalarba-psi.vercel.app/" target="_blank" rel="noopener"
+          class="w-full py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 text-sm font-extrabold inline-flex items-center justify-center gap-2 transition">
+          <span>Buka Portal Web Rumah Tahfidz Al Arba</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-500">
+        <i class="fa-solid fa-camera mr-1"></i>Disarankan untuk mengambil tangkapan layar (<em>screenshot</em>) halaman ini agar Username &amp; Password tidak lupa.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center text-[11px] text-slate-500">
+    &copy; <span id="yr">2026</span> Rumah Tahfidz Al Arba &bull; Formulir Akad &amp; Daftar Ulang
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT                                                          -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // GANTI URL DI BAWAH INI DENGAN URL /exec APPS SCRIPT DAFTAR ULANG ANDA
+      // =====================================================================
+      const API_URL = 'https://script.google.com/macros/s/AKfycbzc4Ph01UDaOtIITF4synl-ys771vXIqAo6oBs-WTGJyVkNITauVMNlG3Pvt4rk078/exec';
+
+      const STATE = {
+        allNames: [],
+        selectedItem: null,   // { nama_santri, kelas_saat_ini, perlu_kode, sudah_isi }
+        detail: null,         // data dari getDetailSantri
+        kodeVerif: '',
+        pilihanKelas: '',
+        jadwalDiajukan: ''
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function formatRupiah(num) {
+        const n = Number(num || 0);
+        return 'Rp ' + n.toLocaleString('id-ID');
+      }
+
+      function showAlert(msg, type = 'error') {
+        const el = $('app-alert');
+        const map = {
+          error: 'bg-rose-50 border-rose-200 text-rose-700',
+          info: 'bg-sky-50 border-sky-200 text-sky-800',
+          success: 'bg-emerald-50 border-emerald-200 text-emerald-800'
+        };
+        el.className = 'rounded-2xl border px-4 py-3 text-xs sm:text-sm font-semibold ' + (map[type] || map.info);
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideAlert() {
+        $('app-alert').classList.add('hidden');
+      }
+
+      function goToStep(step) {
+        hideAlert();
+        [1, 2, 3, 4].forEach((n) => {
+          $('pane-step-' + n).classList.toggle('hidden', n !== step);
+          const ind = $('step-ind-' + n);
+          const numEl = ind.querySelector('.step-num');
+          const lblEl = ind.querySelector('.step-lbl');
+          if (n < step) {
+            numEl.className = 'step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-emerald-600 text-white transition';
+            numEl.innerHTML = '<i class="fa-solid fa-check text-[11px]"></i>';
+            lblEl.className = 'step-lbl text-[10px] sm:text-xs font-bold text-emerald-700';
+          } else if (n === step) {
+            numEl.className = 'step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-navy-800 text-white transition';
+            numEl.textContent = String(n);
+            lblEl.className = 'step-lbl text-[10px] sm:text-xs font-bold text-navy-800';
+          } else {
+            numEl.className = 'step-num w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center bg-slate-200 text-slate-500 transition';
+            numEl.textContent = String(n);
+            lblEl.className = 'step-lbl text-[10px] sm:text-xs font-semibold text-slate-400';
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      async function apiGet(params) {
+        if (!API_URL || API_URL.includes('PASTE_URL_WEB_APP')) {
+          throw new Error('URL Apps Script (API_URL) belum dipasang di file index.html.');
+        }
+        const qs = new URLSearchParams(params).toString();
+        const res = await fetch(API_URL + '?' + qs, { method: 'GET' });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || 'Gagal memuat data.');
+        return json.data;
+      }
+
+      async function apiPost(payload) {
+        if (!API_URL || API_URL.includes('PASTE_URL_WEB_APP')) {
+          throw new Error('URL Apps Script (API_URL) belum dipasang di file index.html.');
+        }
+        // Memakai text/plain agar tidak memicu CORS preflight di Apps Script
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || 'Gagal menyimpan data.');
+        return json.data;
+      }
+
+      function renderSantriList(keyword = '') {
+        const listEl = $('santri-list');
+        listEl.innerHTML = '';
+        const q = keyword.trim().toLowerCase();
+        const filtered = STATE.allNames.filter((item) =>
+          item.nama_santri.toLowerCase().includes(q)
+        );
+
+        if (!filtered.length) {
+          const empty = document.createElement('p');
+          empty.className = 'p-4 text-center text-xs text-slate-400';
+          empty.textContent = 'Nama santri tidak ditemukan dalam daftar resmi.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          const isSel = STATE.selectedItem && STATE.selectedItem.nama_santri === item.nama_santri;
+          btn.className = 'w-full text-left px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer ' +
+            (isSel ? 'bg-navy-50 font-bold' : '');
+
+          const left = document.createElement('div');
+          left.className = 'min-w-0';
+
+          const nameP = document.createElement('p');
+          nameP.className = 'text-sm font-bold text-navy-900 truncate';
+          nameP.textContent = item.nama_santri;
+
+          const subP = document.createElement('p');
+          subP.className = 'text-[11px] text-slate-500';
+          subP.textContent = item.kelas_saat_ini ? ('Saat ini: ' + item.kelas_saat_ini) : 'Santri Al Arba';
+
+          left.appendChild(nameP);
+          left.appendChild(subP);
+
+          const badge = document.createElement('span');
+          if (item.sudah_isi) {
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold shrink-0';
+            badge.textContent = 'Sudah Isi';
+          } else if (isSel) {
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-navy-800 text-white text-[10px] font-extrabold shrink-0';
+            badge.textContent = 'Dipilih';
+          } else {
+            badge.className = 'text-slate-300 text-xs shrink-0';
+            badge.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+          }
+
+          btn.appendChild(left);
+          btn.appendChild(badge);
+          btn.addEventListener('click', () => selectSantri(item));
+          listEl.appendChild(btn);
+        });
+      }
+
+      function selectSantri(item) {
+        STATE.selectedItem = item;
+        $('selected-santri-name').textContent = item.nama_santri;
+        $('selected-santri-pill').classList.remove('hidden');
+        $('kode-verif-box').classList.toggle('hidden', !item.perlu_kode);
+        $('input-kode-verif').value = '';
+        $('btn-next-1').disabled = false;
+        $('btn-next-1').querySelector('span').textContent = item.sudah_isi
+          ? 'Lihat Kembali Akses Portal'
+          : 'Lanjutkan ke Pilihan Kelas';
+        renderSantriList($('search-santri').value);
+      }
+
+      function renderRadioCards(containerId, groupName, options) {
+        const box = $(containerId);
+        box.innerHTML = '';
+        options.forEach((opt, idx) => {
+          const label = document.createElement('label');
+          label.className = 'pick-card block cursor-pointer';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = groupName;
+          input.value = opt;
+          input.className = 'sr-only';
+          if (options.length === 1 && idx === 0) input.checked = true;
+
+          const card = document.createElement('div');
+          card.className = 'pick-box rounded-2xl border-2 border-slate-200 px-4 py-3 flex items-center gap-3 transition';
+
+          const dot = document.createElement('span');
+          dot.className = 'pick-indicator w-4 h-4 rounded-full border-2 border-slate-300 inline-flex items-center justify-center text-[9px] shrink-0 transition';
+          dot.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+          const txt = document.createElement('span');
+          txt.className = 'text-xs sm:text-sm font-bold text-navy-900';
+          txt.textContent = opt;
+
+          card.appendChild(dot);
+          card.appendChild(txt);
+          label.appendChild(input);
+          label.appendChild(card);
+          box.appendChild(label);
+        });
+      }
+
+      function renderStep4(data, isAlreadyFilled = false) {
+        $('s4-title').textContent = isAlreadyFilled
+          ? 'Akad Ananda Sudah Tercatat'
+          : 'Jazakumullahu Khairan, Akad Tersimpan!';
+        $('s4-nama').textContent = data.nama_santri || '-';
+
+        $('s4-row-kelas').classList.toggle('hidden', isAlreadyFilled);
+        $('s4-row-jadwal').classList.toggle('hidden', isAlreadyFilled);
+        $('s4-row-infaq').classList.toggle('hidden', isAlreadyFilled);
+
+        if (!isAlreadyFilled) {
+          $('s4-kelas').textContent = data.pilihan_kelas || '-';
+          $('s4-jadwal').textContent = data.jadwal_diajukan || '-';
+          $('s4-infaq').textContent = formatRupiah(data.infaq_bulanan) + ' / bulan';
+        }
+
+        $('s4-username').textContent = data.username || '(Hubungi Admin)';
+        $('s4-password').textContent = data.password || '(Hubungi Admin)';
+        $('s4-portal-link').href = data.portal_url || 'https://rumahtahfidzalarba-psi.vercel.app/';
+
+        goToStep(4);
+      }
+
+      async function handleStep1Next() {
+        hideAlert();
+        if (!STATE.selectedItem) return;
+
+        const kode = $('input-kode-verif').value.trim();
+        if (STATE.selectedItem.perlu_kode && !kode) {
+          showAlert('Mohon masukkan kode verifikasi terlebih dahulu.', 'error');
+          $('input-kode-verif').focus();
+          return;
+        }
+
+        const btn = $('btn-next-1');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Memeriksa data...</span>';
+
+        try {
+          const detail = await apiGet({
+            action: 'getDetailSantri',
+            nama_santri: STATE.selectedItem.nama_santri,
+            kode_verifikasi: kode
+          });
+          STATE.detail = detail;
+          STATE.kodeVerif = kode;
+
+          if (detail.sudah_isi && detail.akses_portal) {
+            renderStep4({
+              nama_santri: detail.nama_santri,
+              username: detail.akses_portal.username,
+              password: detail.akses_portal.password,
+              portal_url: detail.akses_portal.portal_url
+            }, true);
+            return;
+          }
+
+          $('s2-nama').textContent = detail.nama_santri;
+          $('s2-kelas-lama').textContent = detail.kelas_saat_ini || 'Santri Aktif';
+          renderRadioCards('opsi-lanjut-container', 'opsi_lanjut', detail.opsi_lanjut);
+          renderRadioCards('opsi-jadwal-container', 'opsi_jadwal', detail.opsi_jadwal);
+          goToStep(2);
+        } catch (err) {
+          showAlert(err.message || 'Gagal memuat detail santri.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function handleStep2Next() {
+        hideAlert();
+        const kelasChecked = document.querySelector('input[name="opsi_lanjut"]:checked');
+        const jadwalChecked = document.querySelector('input[name="opsi_jadwal"]:checked');
+        const namaWali = $('input-nama-wali').value.trim();
+        const noWa = $('input-no-wa').value.trim();
+
+        if (!kelasChecked) return showAlert('Silakan pilih opsi lanjut kelas terlebih dahulu.', 'error');
+        if (!jadwalChecked) return showAlert('Silakan pilih jadwal kelas yang diajukan.', 'error');
+        if (!namaWali || !noWa) return showAlert('Mohon lengkapi nama orang tua/wali dan nomor WhatsApp aktif.', 'error');
+
+        STATE.pilihanKelas = kelasChecked.value;
+        STATE.jadwalDiajukan = jadwalChecked.value;
+
+        const d = STATE.detail;
+        const nomStr = formatRupiah(d.infaq_bulanan) + ' / bulan';
+        $('s3-nominal-infaq').textContent = nomStr;
+        $('s3-nama-inline').textContent = d.nama_santri;
+        $('s3-nominal-inline').textContent = nomStr;
+        $('s3-periode-inline').textContent = d.periode_infaq;
+
+        const catEl = $('s3-catatan-eval');
+        if (d.catatan_evaluasi) {
+          catEl.textContent = 'Catatan Evaluasi: ' + d.catatan_evaluasi;
+          catEl.classList.remove('hidden');
+        } else {
+          catEl.classList.add('hidden');
+        }
+
+        $('text-akad-3').textContent =
+          '3. Saya bersedia membayar Infaq/SPP sejumlah ' + nomStr +
+          ' sesuai ketetapan hasil evaluasi pada periode ' + d.periode_infaq + '.';
+
+        // Reset centang akad saat masuk langkah 3
+        document.querySelectorAll('.akad-check').forEach((c) => { c.checked = false; });
+        $('btn-submit-akad').disabled = true;
+
+        goToStep(3);
+      }
+
+      function syncAkadButton() {
+        const allChecked = Array.from(document.querySelectorAll('.akad-check')).every((c) => c.checked);
+        $('btn-submit-akad').disabled = !allChecked;
+      }
+
+      async function handleSubmitAkad() {
+        hideAlert();
+        const btn = $('btn-submit-akad');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan akad...</span>';
+
+        try {
+          const res = await apiPost({
+            action: 'submitAkad',
+            nama_santri: STATE.detail.nama_santri,
+            kode_verifikasi: STATE.kodeVerif,
+            pilihan_kelas: STATE.pilihanKelas,
+            jadwal_diajukan: STATE.jadwalDiajukan,
+            akad_1: 'Ya, Insya Allah',
+            akad_2: 'Ya, Insya Allah',
+            akad_3: 'Ya, Insya Allah',
+            akad_4: 'Ya, Insya Allah',
+            nama_wali: $('input-nama-wali').value.trim(),
+            no_wa: $('input-no-wa').value.trim()
+          });
+          renderStep4(res, false);
+        } catch (err) {
+          showAlert(err.message || 'Gagal menyimpan akad. Silakan coba lagi.', 'error');
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      async function init() {
+        $('yr').textContent = String(new Date().getFullYear());
+
+        $('search-santri').addEventListener('input', (e) => renderSantriList(e.target.value));
+        $('btn-clear-santri').addEventListener('click', () => {
+          STATE.selectedItem = null;
+          $('selected-santri-pill').classList.add('hidden');
+          $('kode-verif-box').classList.add('hidden');
+          $('btn-next-1').disabled = true;
+          renderSantriList($('search-santri').value);
+        });
+
+        $('btn-next-1').addEventListener('click', handleStep1Next);
+        $('btn-back-2').addEventListener('click', () => goToStep(1));
+        $('btn-next-2').addEventListener('click', handleStep2Next);
+        $('btn-back-3').addEventListener('click', () => goToStep(2));
+        $('btn-submit-akad').addEventListener('click', handleSubmitAkad);
+
+        document.querySelectorAll('.akad-check').forEach((c) => {
+          c.addEventListener('change', syncAkadButton);
+        });
+
+        document.querySelectorAll('.btn-copy').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const target = $(btn.dataset.copy);
+            if (!target) return;
+            try {
+              await navigator.clipboard.writeText(target.textContent.trim());
+              const orig = btn.innerHTML;
+              btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i>';
+              setTimeout(() => { btn.innerHTML = orig; }, 1500);
+            } catch (_) {}
+          });
+        });
+
+        try {
+          const names = await apiGet({ action: 'getDaftarNama' });
+          STATE.allNames = Array.isArray(names) ? names : [];
+          $('loading-names').classList.add('hidden');
+          $('picker-wrapper').classList.remove('hidden');
+          renderSantriList('');
+        } catch (err) {
+          $('loading-names').classList.add('hidden');
+          showAlert(err.message || 'Gagal memuat daftar santri. Periksa URL Apps Script.', 'error');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
